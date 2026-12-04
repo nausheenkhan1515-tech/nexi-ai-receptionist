@@ -1,4 +1,6 @@
-﻿import { Bot } from "lucide-react";
+﻿import React from "react";
+import { Bot } from "lucide-react";
+
 
 export default function NexiAvatar({ size = 110 }) {
   return (
@@ -13,6 +15,7 @@ export default function NexiAvatar({ size = 110 }) {
           height: size,
         }}
       />
+
 
       <div
         className="relative rounded-3xl nexi-gradient grid place-items-center nexi-glow"
@@ -38,6 +41,7 @@ export default function NexiAvatar({ size = 110 }) {
               }}
             />
 
+
             <div
               className="rounded-full bg-cyan-400"
               style={{
@@ -48,6 +52,7 @@ export default function NexiAvatar({ size = 110 }) {
             />
           </div>
         </div>
+
 
         <Bot
           className="absolute text-cyan-300"

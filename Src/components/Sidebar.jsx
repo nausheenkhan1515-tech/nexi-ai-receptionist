@@ -1,4 +1,5 @@
-﻿import { NavLink, useNavigate } from "react-router-dom";
+﻿import React from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Bot, Mic, CalendarDays, ClipboardList, Bell,
   Inbox, Users, CalendarClock, Activity, BarChart3, Settings,
@@ -6,9 +7,11 @@ import {
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 
+
 export default function Sidebar() {
   const { currentUser, logout } = useApp();
   const navigate = useNavigate();
+
 
   const userLinks = [
     { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -19,6 +22,7 @@ export default function Sidebar() {
     { to: "/notifications", label: "Notifications", icon: Bell },
   ];
 
+
   const hrLinks = [
     { to: "/hr", label: "HR Dashboard", icon: Inbox },
     { to: "/employees", label: "Employee Management", icon: Users },
@@ -27,6 +31,7 @@ export default function Sidebar() {
     { to: "/hr-activity", label: "HR Activity", icon: Activity },
     { to: "/notifications", label: "Notifications", icon: Bell },
   ];
+
 
   const managerLinks = [
     { to: "/manager", label: "Manager Dashboard", icon: BarChart3 },
@@ -39,12 +44,14 @@ export default function Sidebar() {
     { to: "/notifications", label: "Notifications", icon: Bell },
   ];
 
+
   const links =
     currentUser.role === "user"
       ? userLinks
       : currentUser.role === "hr"
       ? hrLinks
       : managerLinks;
+
 
   return (
     <aside className="w-72 min-h-screen glass m-4 p-5 hidden lg:block">
@@ -53,11 +60,13 @@ export default function Sidebar() {
           Z
         </div>
 
+
         <div>
           <p className="font-extrabold">NEXI Tech</p>
           <p className="text-[11px] text-[#9fb6d0]">AI Receptionist</p>
         </div>
       </div>
+
 
       <nav className="mt-8 space-y-2">
         {links.map((link) => (
@@ -73,6 +82,7 @@ export default function Sidebar() {
           </NavLink>
         ))}
       </nav>
+
 
       <button
         onClick={() => {
